@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yt-dlp-ende"
+dynamic = ["version"]
+description = "yt-dlp plugin that solves YouTube's JavaScript challenges with Ende"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+# yt-dlp itself is left out: people install it in many ways, and pulling in a
+# second copy from PyPI would be worse than asking for it in the README.
+dependencies = ["yt-dlp-ejs>=0.9"]
+
+[project.urls]
+Homepage = "https://github.com/theende/yt-dlp-ende"
+Issues = "https://github.com/theende/yt-dlp-ende/issues"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "yt-dlp[default]"]
+
+[tool.hatch.version]
+path = "yt_dlp_plugins/extractor/ende.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["yt_dlp_plugins"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["network: downloads player files from YouTube"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+# Read by pyright and basedpyright. Stricter levels mostly report that yt-dlp
+# has no type information.
+[tool.pyright]
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

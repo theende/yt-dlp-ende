@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+# YouTube player files the network tests download.
+tests/players/
+# Tracked despite a global *.lock ignore, so CI installs exactly these versions.
+!uv.lock
